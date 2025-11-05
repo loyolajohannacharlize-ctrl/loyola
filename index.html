@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Prism Productions | DIY Zines</title>
+<link rel="icon" type="image/png" href="images/PP-PREVIEW-CROPPED.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+    --dark-red:#8B0000; --gold:#D4AF37; --dark-orange:#FF8C00;
+    --brown:#8B4513; --light-brown:#D2B48C; --cream:#FFF8DC; --dark-cream:#F5F5DC;
+  }
+  /* Base */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--cream);color:#222;line-height:1.5}
+  .container{max-width:1100px;margin:0 auto;padding:0 18px}
+
+  /* Header (centered layout) */
+  header.site-header{background:linear-gradient(180deg,var(--dark-red),#a52a2a);color:var(--gold);text-align:center;padding:22px 12px;border-bottom:4px solid var(--gold)}
+  .header-inner{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .brand-row{display:flex;align-items:center;gap:14px}
+  .brand-logo{width:74px;height:74px;border-radius:10px;object-fit:contain;border:3px solid var(--gold);background:white}
+  .brand-title{font-size:1.6rem;font-weight:700;color:var(--gold);letter-spacing:.6px}
+  .tagline{color:#f9dba8;font-style:italic;font-size:0.95rem}
+
+  /* Nav as pill of buttons centered */
+  nav.site-nav{margin-top:12px}
+  .nav-list{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;list-style:none;padding:6px}
+  .nav-list li{display:inline-block}
+  .nav-list a{display:inline-block;padding:10px 16px;background:var(--gold);color:var(--dark-red);text-decoration:none;font-weight:700;border-radius:24px;transition:all .18s}
+  .nav-list a:hover{background:var(--dark-red);color:var(--gold);transform:translateY(-3px)}
+
+  /* Hero */
+  .hero{padding:46px 0;text-align:center;background:linear-gradient(135deg,var(--dark-orange),var(--dark-red));color:white}
+  .hero h2{font-size:2rem;margin-bottom:10px}
+  .hero p{max-width:860px;margin:0 auto 18px;font-size:1.03rem}
+
+  /* Featured */
+  .featured{padding:28px 0}
+  .featured-inner{display:flex;gap:22px;align-items:center;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+  .featured-cover{flex:1;min-width:260px}
+  .featured-cover img{width:100%;border-radius:8px;border:9px solid var(--brown);display:block}
+  .featured-meta{flex:1;min-width:260px}
+  .featured-meta h3{color:var(--dark-red);margin-bottom:6px}
+  .featured-meta p.creator{color:var(--brown);font-style:italic;margin-bottom:10px}
+
+  /* Shop */
+  .section-title{text-align:center;color:var(--dark-red);margin:30px 0;font-size:1.6rem}
+  .zine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:0 0 40px}
+  .zine-card{background:white;border-radius:12px;border:2px solid var(--light-brown);overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,0.06);text-align:center}
+  .zine-cover{height:220px;background-size:cover;background-position:center}
+  .zine-info{padding:14px}
+  .zine-info h3{color:var(--dark-red);margin-bottom:6px;font-size:1.05rem}
+  .price{color:var(--brown);font-weight:700;margin-bottom:8px}
+  .actions{display:flex;gap:10px;justify-content:center;padding-bottom:14px}
+  .btn{display:inline-block;background:var(--gold);color:var(--dark-red);padding:9px 14px;border-radius:28px;text-decoration:none;font-weight:700}
+  .btn.buy{background:var(--dark-red);color:white}
+  .btn.preview{background:var(--cream);border:2px solid var(--gold);color:var(--dark-red)}
+
+  /* Customize */
+.customize .card{padding:18px;border:2px solid var(--light-brown);border-radius:10px;background:white;max-width:720px;margin:0 auto 36px}
+.customize label{display:block;margin:8px 0 4px;font-weight:600}
+.customize input, .customize textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc}
+.options{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.option{padding:8px 12px;border-radius:20px;background:var(--dark-cream);cursor:pointer;border:2px solid transparent}
+.option.selected{background:var(--dark-red);color:white;border-color:var(--gold)}
+.color-palette{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.color-option{width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.color-option.selected{transform:scale(1.15);border-color:var(--gold)}
+.options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.option {
+  padding:8px 14px;
+  border-radius:20px;
+  background:#f5f5dc;
+  cursor:pointer;
+  border:2px solid transparent;
+  font-weight:600;
+  transition:0.2s;
+}
+
+.option:hover {
+  transform:scale(1.05);
+}
+
+.option.selected {
+  background:#8b0000;
+  color:white;
+  border-color:#d4af37;
+}
+
+.color-palette {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.color-option {
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  cursor:pointer;
+  border:3px solid transparent;
+  transition:0.2s;
+}
+
+.color-option:hover {
+  transform:scale(1.15);
+}
+
+.color-option.selected {
+  transform:scale(1.2);
+  border-color:#d4af37;
+}
+
+  /* Reviews */
+  .reviews{padding:28px 0}
+  .review-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .review-card{background:white;padding:16px;border-radius:10px;border:2px solid var(--light-brown);box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+  .review-card p{font-style:italic;margin-bottom:10px}
+
+  /* Contact */
+  .contact{padding:28px 0}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .contact-card{background:white;padding:16px;border-radius:10px;border:2px solid var(--light-brown)}
+  .contact-card img{width:56px;border-radius:8px;border:2px solid var(--gold);}
+
+  /* Footer */
+  footer{background:var(--dark-red);color:white;padding:26px 0;margin-top:18px}
+  .footer-inner{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:0 18px}
+  .social-links a{display:inline-block;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--dark-red);text-align:center;line-height:40px;margin-right:8px;text-decoration:none}
+
+  /* Utilities */
+  .muted{color:#555;font-size:.95rem}
+
+  /* Responsive */
+  @media (max-width:880px){
+    .featured-inner{flex-direction:column}
+    .zine-cover{height:180px}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .brand-title{font-size:1.25rem}
+    .brand-logo{width:60px;height:60px}
+    .nav-list a{padding:8px 12px;font-size:.95rem}
+    .zine-cover{height:160px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <div class="brand-row" aria-hidden="false">
+      <img src="prism-logo-removebg-preview_cropped.png" alt="Prism Productions logo" class="brand-logo">
+      <div>
+        <div class="brand-title">Prism Productions</div>
+        <div class="tagline">A DIY zine business made by students for students</div>
+      </div>
+    </div>
+
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#customize">Customize</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container">
+      <h2>Handcrafted Zines by Students, for Students</h2>
+      <p>Discover unique, handmade zines that capture creativity and stories that matter — poems, art, essays and more.</p>
+      <a class="btn" href="#shop">Browse Zines</a>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured" class="featured container">
+    <div class="featured-inner">
+      <div class="featured-cover">
+        <img src="CORRUPTION.jpeg" alt="No Justice, No Peace cover">
+      </div>
+      <div class="featured-meta">
+        <h3>No Justice, No Peace</h3>
+        <p class="creator">By Jazz & Janna</p>
+        <p class="muted">This zine explores social justice, equality, and activism through poems, essays, and student artwork. People love its raw voice and striking visuals.</p>
+        <div style="margin-top:12px">
+          <a class="btn" href="no-justice-no-peace.html">Read More</a>
+          <a class="btn buy" href="#" onclick="alert('Buy flow not connected yet')">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="container">
+    <h2 class="section-title">Our Zine Collection</h2>
+    <div class="zine-grid">
+      <!-- Zine 1 -->
+      <article class="zine-card" aria-labelledby="z1">
+        <div class="zine-cover" style="background-image:url('CORRUPTION.jpeg')"></div>
+        <div class="zine-info">
+          <h3 id="z1">No Justice, No Peace</h3>
+          <p class="price">₱55 (Colored) · ₱35 (B&W)</p>
+          <p class="muted">A social-justice zine featuring poems, essays and artwork by students.</p>
+          <div class="actions">
+            <a class="btn preview" href="NO-JUSTICE-NO-PEACE(prev.).html">Preview</a>
+            <a class="btn buy" href="#" onclick="alert('Buy flow not connected')">Buy Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Zine 2 -->
+      <article class="zine-card" aria-labelledby="z2">
+        <div class="zine-cover" style="background-image:url('zine_dinosaurs.jpeg')"></div>
+        <div class="zine-info">
+          <h3 id="z2">Dinosaurs Part 1: T-Rex</h3>
+          <p class="price">₱55 (Colored) · ₱35 (B&W)</p>
+          <p class="muted">A fun, illustrated zine about dinosaurs — facts, art and short stories.</p>
+          <div class="actions">
+            <a class="btn preview" href="dinosaur.html">Preview</a>
+            <a class="btn buy" href="#" onclick="alert('Buy flow not connected')">Buy Now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Zine 3 -->
+      <article class="zine-card" aria-labelledby="z3">
+        <div class="zine-cover" style="background-image:url('ARE-WE-BETRAYING-THE-PLANET.jpeg')"></div>
+        <div class="zine-info">
+          <h3 id="z3">Are We Betraying the Planet?</h3>
+          <p class="price">₱70 (Colored) · ₱50 (B&W)</p>
+          <p class="muted">Essays and art about climate change — student voices on the future.</p>
+          <div class="actions">
+            <a class="btn preview" href="planet.html">Preview</a>
+            <a class="btn buy" href="#" onclick="alert('Buy flow not connected')">Buy Now</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CUSTOMIZE -->
+<section id="customize" class="customize">
+  <div class="container">
+    <h2 class="section-title">Design Your Own Zine</h2>
+    <div class="card">
+      <form id="customForm">
+        
+        <!-- Theme / Title -->
+        <label>Theme / Title</label>
+        <input type="text" id="customTheme" placeholder="e.g. Climate Voices" required>
+
+        <!-- Tone -->
+        <label>Tone</label>
+        <div class="options" id="customTone">
+          <button type="button" class="option" data-value="fun">Fun</button>
+          <button type="button" class="option" data-value="artistic">Artistic</button>
+          <button type="button" class="option" data-value="serious">Serious</button>
+          <button type="button" class="option" data-value="educational">Educational</button>
+        </div>
+
+        <!-- Visual Preference -->
+        <label style="margin-top:8px">Visual Preference</label>
+        <div class="options" id="customVisual">
+          <button type="button" class="option" data-value="photos">Photos</button>
+          <button type="button" class="option" data-value="illustrations">Illustrations</button>
+          <button type="button" class="option" data-value="mixed">Mixed</button>
+        </div>
+
+        <!-- Color Palette -->
+        <label style="margin-top:8px">Choose a Color Palette</label>
+        <div class="color-palette" id="colorPalette">
+          <div class="color-option" data-value="red" style="background:#b22222"></div>
+          <div class="color-option" data-value="gold" style="background:#D4AF37"></div>
+          <div class="color-option" data-value="green" style="background:#2e8b57"></div>
+          <div class="color-option" data-value="blue" style="background:#3b82f6"></div>
+          <div class="color-option" data-value="pastel" style="background:#f7c6c7"></div>
+          <div class="color-option" data-value="neutral" style="background:#cfc0a6"></div>
+        </div>
+
+        <!-- Format -->
+        <label style="margin-top:12px">Format</label>
+        <div class="options" id="customFormat">
+          <button type="button" class="option" data-value="printed">Printed</button>
+          <button type="button" class="option" data-value="digital">Digital</button>
+          <button type="button" class="option" data-value="both">Both</button>
+        </div>
+
+        <button class="btn" type="submit" style="margin-top:12px">Submit My Design</button>
+        <p id="customMsg" style="margin-top:12px; display:none; color:green;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CSS -->
+<style>
+.option {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: var(--dark-cream);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.option.selected {
+  background: white;
+  border-color: var(--dark-red);
+  color: var(--dark-red);
+}
+.color-option {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+.color-option.selected {
+  transform: scale(1.15);
+  border-color: var(--dark-red);
+}
+</style>
+
+<!-- JS -->
+<script>
+function makeSelectable(containerId) {
+  const container = document.getElementById(containerId);
+  container.querySelectorAll('.option, .color-option').forEach(item => {
+    item.addEventListener('click', () => {
+      container.querySelectorAll('.option, .color-option').forEach(i => i.classList.remove('selected'));
+      item.classList.add('selected');
+    });
+  });
+}
+
+// Activate selectables
+makeSelectable('customTone');
+makeSelectable('customVisual');
+makeSelectable('colorPalette');
+makeSelectable('customFormat');
+
+// Optional: Handle form submission
+document.getElementById('customForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('customMsg').textContent = "Your custom zine has been submitted!";
+  document.getElementById('customMsg').style.display = "block";
+});
+</script>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews container">
+    <h2 class="section-title">What Our Readers Say</h2>
+    <div class="review-container">
+      <div class="review-card">
+        <p class="review-text">“The No Justice, No Peace zine really opened my eyes to issues I didn’t think much about before. Beautifully made!”</p>
+        <h4>- Charyze Semilla</h4>
+        <div class="rating">★★★★☆</div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">“I love how creative and well-designed the zine is! It’s full of passion and effort.”</p>
+        <h4>- Antonia Bustamante</h4>
+        <div class="rating">★★★★★</div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">“Customizing my own zine was so easy! Great product and value.”</p>
+        <h4>- Shaun Arcega</h4>
+        <div class="rating">★★★★★</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <div class="contact-card contact-card--info">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+          <img src="prism-logo-removebg-preview_cropped.png" alt="Prism logo" class="brand-logo" style="width:56px;height:56px">
+          <div>
+            <h3 style="margin:0;color:var(--dark-red)">Prism Productions</h3>
+            <p style="margin:4px 0 0" class="muted">Student-made zines, handcrafted with care.</p>
+          </div>
+        </div>
+        <p><strong>Email:</strong> <a href="mailto:jazz.cordero26@gmail.com" style="color:var(--dark-red);text-decoration:underline">jazz.cordero26@gmail.com</a></p>
+        <p><strong>Facebook:</strong> <a href="https://www.facebook.com/share/16rkmqAkVD/
+" target="_blank" style="color:var(--dark-red);text-decoration:underline">Prism Productions</a></p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/prismproductions.official" target="_blank" style="color:var(--dark-red);text-decoration:underline">@prismproductions.official</a></p>
+      </div>
+
+      <div class="contact-card contact-card--form">
+        <form id="contactForm" style="display:flex;flex-direction:column;gap:8px">
+          <label for="contactName">Name</label>
+          <input id="contactName" type="text" required>
+          <label for="contactEmail">Email</label>
+          <input id="contactEmail" type="email" required>
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" rows="5" required></textarea>
+          <div>
+            <button class="btn" type="submit">Send Message</button>
+            <span id="contactMsg" style="display:none;margin-left:10px;color:green"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <img src="prism-logo-removebg-preview_cropped.png" alt="logo" style="width:56px;vertical-align:middle;margin-right:8px">
+      <strong style="color:var(--gold)">Prism Productions</strong>
+      <div style="color:var(--light-brown)">DIY zines made by students for students — handcrafted & digital.</div>
+    </div>
+    <div>
+      <a class="social-links" href="https://www.facebook.com/PrismProductions" target="_blank" style="margin-right:8px"><i class="fa fa-facebook-f"></i></a>
+      <a class="social-links" href="https://www.instagram.com/prismproductions.official" target="_blank" style="margin-right:8px"><i class="fa fa-instagram"></i></a>
+      <a class="social-links" href="mailto:jazz.cordero26@gmail.com"><i class="fa fa-envelope"></i></a>
+    </div>
+    <div style="color:var(--light-brown)">© 2025 Prism Productions. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* --- Customization selectables --- */
+function initSelectables(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.querySelectorAll('.option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      container.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+}
+// color options (circular)
+document.querySelectorAll('.color-option').forEach(c=>{
+  c.addEventListener('click', ()=>{
+    document.querySelectorAll('.color-option').forEach(o=>o.classList.remove('selected'));
+    c.classList.add('selected');
+  });
+});
+initSelectables('customTone');
+initSelectables('customVisual');
+initSelectables('customFormat');
+
+/* --- Custom form submit (shows summary) --- */
+document.getElementById('customForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const theme = document.getElementById('customTheme').value || 'Untitled';
+  const tone = document.querySelector('#customTone .option.selected')?.dataset.value || 'None';
+  const visual = document.querySelector('#customVisual .option.selected')?.dataset.value || 'None';
+  const color = document.querySelector('#colorPalette .color-option.selected')?.dataset.value || 'None';
+  const format = document.querySelector('#customFormat .option.selected')?.dataset.value || 'None';
+  const msg = Your zine "${theme}" has been customized! Tone: ${tone}. Visual: ${visual}. Color: ${color}. Format: ${format}.;
+  const el = document.getElementById('customMsg');
+  el.style.display = 'block';
+  el.textContent = msg;
+  // keep form values for user, do not reset so they can review; reset if you prefer
+});
+
+/* --- Contact form submit --- */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('contactMsg').style.display = 'inline';
+  document.getElementById('contactMsg').textContent = 'Thanks — your message was sent (demo).';
+  // reset fields after a pause
+  setTimeout(()=>{ document.getElementById('contactForm').reset(); }, 700);
+});
+
+/* Accessibility: make nav links keyboard-friendly (already anchors) */
+/* No modals used; previews are separate pages */
+</script>
+</body>
+</html>
